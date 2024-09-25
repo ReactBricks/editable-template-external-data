@@ -32,7 +32,7 @@ const MyHeroUnit: types.Brick<HeroUnitProps> = ({
           propName="icon"
           source={icon}
           alt="Icon"
-          maxWidth={80}
+          maxWidth={400}
           aspectRatio={1}
           imageClassName="w-20 mb-5 mx-auto"
         />
@@ -58,28 +58,7 @@ const MyHeroUnit: types.Brick<HeroUnitProps> = ({
             </p>
           )}
           placeholder="Type a text..."
-          allowedFeatures={[
-            types.RichTextFeatures.Bold,
-            types.RichTextFeatures.Italic,
-            types.RichTextFeatures.Highlight,
-            types.RichTextFeatures.Code,
-            types.RichTextFeatures.Link,
-          ]}
-          renderCode={(props) => (
-            <code className="text-sm py-1 px-2 bg-gray-200 dark:bg-gray-700 rounded">
-              {props.children}
-            </code>
-          )}
-          renderLink={(props) => (
-            <a
-              href={props.href}
-              target={props.target}
-              rel={props.rel}
-              className="text-sky-500 hover:text-sky-600 transition-colors"
-            >
-              {props.children}
-            </a>
-          )}
+          allowedFeatures={[types.RichTextFeatures.Bold]}
         />
       </div>
     </div>

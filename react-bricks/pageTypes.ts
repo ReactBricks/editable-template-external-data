@@ -9,6 +9,14 @@ const pageTypes: types.IPageType[] = [
     getDefaultContent: () => [],
   },
   {
+    name: 'template',
+    pluralName: 'templates',
+    defaultLocked: false,
+    defaultStatus: types.PageStatus.Published,
+    getDefaultContent: () => [],
+    isEntity: true,
+  },
+  {
     name: 'blog',
     pluralName: 'Blog',
     defaultLocked: false,
@@ -73,6 +81,58 @@ const pageTypes: types.IPageType[] = [
         allowedBlockTypes: ['call-to-action'],
         editable: false,
         //getDefaultContent: () => ['hero-unit'],
+      },
+    ],
+  },
+  {
+    name: 'place',
+    pluralName: 'places',
+    headlessView: true,
+    customFields: [
+      {
+        name: 'name',
+        type: types.SideEditPropType.Text,
+        label: 'Place Name',
+      },
+      {
+        name: 'description',
+        type: types.SideEditPropType.Textarea,
+        textareaOptions: {
+          height: 100,
+        },
+        label: 'Description',
+      },
+      {
+        name: 'image',
+        type: types.SideEditPropType.Image,
+        label: 'Image',
+        imageOptions: {
+          aspectRatio: 16 / 9,
+        },
+      },
+      {
+        name: 'beauty',
+        type: types.SideEditPropType.Range,
+        label: 'Beauty Level',
+        rangeOptions: {
+          min: 0,
+          max: 20,
+          step: 2,
+        },
+      },
+      {
+        name: 'type',
+        type: types.SideEditPropType.Select,
+        selectOptions: {
+          display: types.OptionsDisplay.Radio,
+          options: [
+            { value: '1', label: 'Country' },
+            { value: '2', label: 'Region' },
+            { value: '3', label: 'City' },
+            { value: '4', label: 'Monument' },
+          ],
+        },
+        label: 'Type',
       },
     ],
   },

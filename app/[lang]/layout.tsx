@@ -5,6 +5,7 @@ import {
   getBricks,
   register,
   types,
+  isRtlLanguage,
 } from 'react-bricks/rsc'
 
 import ReactBricksApp from '@/components/ReactBricksApp'
@@ -107,8 +108,12 @@ export default async function Layout({
     ? cleanPage(footer, config.pageTypes || [], bricks)
     : null
 
+  const rtlDirection = isRtlLanguage({ language: params.lang })
+    ? { dir: 'rtl' }
+    : {}
+
   return (
-    <html lang={params.lang} suppressHydrationWarning>
+    <html lang={params.lang} {...rtlDirection} suppressHydrationWarning>
       <body
         className={`${nunito.variable} font-sans dark:bg-gray-900 antialiased`}
       >

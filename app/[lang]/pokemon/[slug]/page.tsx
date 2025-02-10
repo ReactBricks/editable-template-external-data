@@ -15,8 +15,35 @@ import ErrorNoKeys from '@/components/errorNoKeys'
 import ErrorNoPage from '@/components/errorNoPage'
 import config from '@/react-bricks/config'
 
+type Pokemon = {
+  id: number
+  name: string
+  types: { type: { name: string } }[]
+  height: number
+  weight: number
+  imageUrl: string
+  abilities: { ability: { name: string } }[]
+  moves: { move: { name: string } }[]
+  stats: { base_stat: number; stat: { name: string } }[]
+}
+
+async function fetchPokemon(name: string): Promise<Pokemon> {
+  const response = await fetch(
+    `https://pokeapi.co/api/v2/pokemon/${name || 'pikachu'}`
+  )
+
+  if (!response.ok) {
+    throw new Error(response.statusText)
+  }
+
+  const pokemon = (await response.json()) as Pokemon
+
+  return pokemon
+}
+
 const getData = async (
-  slug: any
+  slug: any,
+  locale: string
 ): Promise<{
   page: types.Page | null
   errorNoKeys: boolean
@@ -35,18 +62,6 @@ const getData = async (
     }
   }
 
-  type Pokemon = {
-    id: number
-    name: string
-    types: { type: { name: string } }[]
-    height: number
-    weight: number
-    imageUrl: string
-    abilities: { ability: { name: string } }[]
-    moves: { move: { name: string } }[]
-    stats: { base_stat: number; stat: { name: string } }[]
-  }
-
   type SimplifiedPokemon = {
     id: number
     name: string
@@ -57,20 +72,6 @@ const getData = async (
     abilities: string[]
     moves: string[]
     stats: { name: string; value: number }[]
-  }
-
-  async function fetchPokemon(name: string): Promise<Pokemon> {
-    const response = await fetch(
-      `https://pokeapi.co/api/v2/pokemon/${name || 'pikachu'}`
-    )
-
-    if (!response.ok) {
-      throw new Error(response.statusText)
-    }
-
-    const pokemon = (await response.json()) as Pokemon
-
-    return pokemon
   }
 
   const pokemon = await fetchPokemon(slug)
@@ -92,6 +93,7 @@ const getData = async (
 
   const page = await fetchPage({
     slug: 'pokemon-template',
+    language: locale,
     config,
     fetchOptions: { next: { revalidate: 3 } },
     getExternalDataArgs: { pokemon: myPokemon },
@@ -134,22 +136,24 @@ export async function generateStaticParams({
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string }
+  params: { lang: string; slug?: string }
 }): Promise<Metadata> {
-  const { page } = await getData(params.slug)
-  if (!page?.meta) {
-    return {}
+  const pokemon = await fetchPokemon(params.slug || 'pikachu')
+  return {
+    title: pokemon.name,
+    description: `Here you can find info about the Pokemon ${pokemon.name}`,
   }
-
-  return getMetadata(page)
 }
 
 export default async function Page({
   params,
 }: {
-  params: { lang: string; slug?: string[] }
+  params: { lang: string; slug?: string }
 }) {
-  const { page, errorNoKeys, errorPage } = await getData(params.slug)
+  const { page, errorNoKeys, errorPage } = await getData(
+    params.slug,
+    params.lang
+  )
 
   // Clean the received content
   // Removes unknown or not allowed bricks

@@ -1,5 +1,7 @@
 'use client'
 
+import { useReactBricksContext, usePageValues } from 'react-bricks/rsc/client'
+
 import { Bar, BarChart, LabelList, XAxis, YAxis } from 'recharts'
 
 import {
@@ -26,6 +28,9 @@ export function PokemonStatsClient({
   barColor,
   stats,
 }: PokemonStatsClientProps) {
+  const { isRtlLanguage } = useReactBricksContext()
+  const [page] = usePageValues()
+  const isRtl = isRtlLanguage({ language: page.language })
   return (
     <section className={`py-8 ${bgColor?.className}`}>
       <div className="max-w-3xl mx-auto">
@@ -55,7 +60,7 @@ export function PokemonStatsClient({
                   }
                 }
               >
-                <XAxis type="number" dataKey="value" hide />
+                <XAxis type="number" dataKey="value" hide reversed={isRtl} />
                 <YAxis
                   dataKey="name"
                   type="category"

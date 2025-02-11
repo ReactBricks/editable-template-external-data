@@ -59,50 +59,8 @@ PokemonMoves.schema = {
     },
     maxNumber: 200,
   }),
-  getExternalData: (page, brickProps, args) => {
-    if (!args?.pokemon) {
-      return {
-        moves: [
-          'mega-punch',
-          'pay-day',
-          'thunder-punch',
-          'slam',
-          'double-kick',
-          'mega-kick',
-          'headbutt',
-          'body-slam',
-          'take-down',
-          'double-edge',
-          'tail-whip',
-          'growl',
-          'surf',
-          'submission',
-          'counter',
-          'seismic-toss',
-          'strength',
-          'thunder-shock',
-          'thunderbolt',
-          'thunder-wave',
-          'thunder',
-          'dig',
-          'toxic',
-          'agility',
-          'quick-attack',
-          'rage',
-          'mimic',
-          'double-team',
-          'defense-curl',
-          'light-screen',
-          'reflect',
-          'bide',
-          'swift',
-          'skull-bash',
-          'flash',
-          'rest',
-        ],
-      }
-    }
-    return args.pokemon
+  mapExternalDataToProps: (externalData) => {
+    return externalData
   },
 
   // Sidebar Edit controls for props

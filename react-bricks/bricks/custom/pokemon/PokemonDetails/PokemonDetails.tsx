@@ -105,15 +105,8 @@ PokemonDetails.schema = {
       className: 'bg-white',
     },
   }),
-  getExternalData: (page, brickProps, args) => {
-    if (!args?.pokemon) {
-      return {
-        height: 0.4,
-        weight: 6,
-        abilities: ['static', 'lightning-rod'],
-      }
-    }
-    return args.pokemon
+  mapExternalDataToProps: (externalData) => {
+    return externalData
   },
 
   // Sidebar Edit controls for props

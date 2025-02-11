@@ -1,4 +1,5 @@
 import { types } from 'react-bricks/rsc'
+import { getPokemon } from './pokemon'
 
 const pageTypes: types.IPageType[] = [
   {
@@ -14,6 +15,12 @@ const pageTypes: types.IPageType[] = [
     defaultLocked: false,
     defaultStatus: types.PageStatus.Published,
     getDefaultContent: () => [],
+    getExternalData: (page, args) => {
+      if (!args) {
+        return getPokemon('pikachu')
+      }
+      return getPokemon(args.name)
+    },
     isEntity: true,
   },
   {

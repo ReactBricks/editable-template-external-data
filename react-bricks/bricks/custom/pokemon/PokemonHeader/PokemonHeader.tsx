@@ -76,18 +76,8 @@ PokemonHeader.schema = {
       className: 'bg-white',
     },
   }),
-  getExternalData: (page, brickProps, args) => {
-    if (!args?.pokemon) {
-      return {
-        id: 25,
-        name: 'Pikachu',
-        height: 0.4,
-        weight: 6,
-        imageUrl: `https://img.pokemondb.net/artwork/large/pikachu.jpg`,
-        types: ['electric'],
-      }
-    }
-    return args.pokemon
+  mapExternalDataToProps: (externalData) => {
+    return externalData
   },
 
   // Sidebar Edit controls for props

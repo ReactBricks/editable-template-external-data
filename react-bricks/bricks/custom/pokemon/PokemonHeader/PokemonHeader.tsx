@@ -2,6 +2,8 @@ import Image from 'next/image'
 import React from 'react'
 import { types, Text } from 'react-bricks/rsc'
 
+import imgPreview from './pokemon_header.png'
+
 interface PokemonHeaderProps {
   bgColor: types.IColor & { className: string }
   id: number
@@ -41,10 +43,12 @@ const PokemonHeader: types.Brick<PokemonHeaderProps> = ({
           />
         </div>
         <div className="flex-1">
-          <div className="mt-12 text-base text-pink-600 uppercase tracking-widest font-bold mb-2">
+          <div className="mt-12 text-lg text-pink-600 uppercase tracking-widest font-bold mb-2">
             #{id}
           </div>
-          <h1 className="text-5xl text-gray-950 font-extrabold mb-6">{name}</h1>
+          <h1 className="text-5xl text-gray-950 font-extrabold mb-6 capitalize">
+            {name}
+          </h1>
 
           <ul className="flex items-center flex-wrap gap-x-2">
             {types?.map((type) => (
@@ -65,7 +69,7 @@ const PokemonHeader: types.Brick<PokemonHeaderProps> = ({
 PokemonHeader.schema = {
   name: 'pokemon-header',
   label: 'Pokemon Header',
-  previewImageUrl: `/bricks-preview-images/pokemon.png`,
+  previewImageUrl: imgPreview.src,
   getDefaultProps: () => ({
     bgColor: {
       color: 'white',

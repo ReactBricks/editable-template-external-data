@@ -1,6 +1,8 @@
 import React from 'react'
 import { types, Text } from 'react-bricks/rsc'
 
+import imgPreview from './pokemon_details.png'
+
 interface PokemonDetailsProps {
   heightTitle: types.TextValue
   weightTitle: types.TextValue
@@ -93,7 +95,7 @@ const PokemonDetails: types.Brick<PokemonDetailsProps> = ({
 PokemonDetails.schema = {
   name: 'pokemon-details',
   label: 'Pokemon Details',
-  previewImageUrl: `/bricks-preview-images/pokemon.png`,
+  previewImageUrl: imgPreview.src,
   getDefaultProps: () => ({
     heightTitle: 'Height',
     weightTitle: 'Weight',
@@ -108,7 +110,6 @@ PokemonDetails.schema = {
       return {
         height: 0.4,
         weight: 6,
-
         abilities: ['static', 'lightning-rod'],
       }
     }

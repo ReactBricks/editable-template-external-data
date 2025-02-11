@@ -1,6 +1,8 @@
 import React from 'react'
 import { types, Text } from 'react-bricks/rsc'
 
+import imgPreview from './pokemon_moves.png'
+
 interface PokemonMovesProps {
   title: types.TextValue
   badgeColor: types.IColor & { className: string }
@@ -48,7 +50,7 @@ const PokemonMoves: types.Brick<PokemonMovesProps> = ({
 PokemonMoves.schema = {
   name: 'pokemon-moves',
   label: 'Pokemon Moves',
-  previewImageUrl: `/bricks-preview-images/pokemon.png`,
+  previewImageUrl: imgPreview.src,
   getDefaultProps: () => ({
     title: 'Moves',
     badgeColor: {

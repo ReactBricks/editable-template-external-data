@@ -1,13 +1,12 @@
 import { types } from 'react-bricks/rsc'
 
 import HeroUnit from './custom/MyHeroUnit'
-import Pokemon from './custom/pokemon/Pokemon'
 // import RegisterBrick from './custom/RegisterBrick/RegisterBrick'
 import reactBricksUITheme from './react-bricks-ui'
-import PokemonMoves from './custom/pokemon/PokemonMoves'
-import PokemonHeader from './custom/pokemon/PokemonHeader'
-import PokemonDetails from './custom/pokemon/PokemonDetails'
-import PokemonStats from './custom/pokemon/PokemonStats'
+import PokemonMoves from './custom/pokemon/PokemonMoves/PokemonMoves'
+import PokemonHeader from './custom/pokemon/PokemonHeader/PokemonHeader'
+import PokemonDetails from './custom/pokemon/PokemonDetails/PokemonDetails'
+import PokemonStats from './custom/pokemon/PokemonStats/PokemonStats'
 
 const bricks: types.Theme[] = [
   reactBricksUITheme, // React Bricks UI
@@ -18,7 +17,6 @@ const bricks: types.Theme[] = [
         categoryName: 'Custom bricks',
         bricks: [
           HeroUnit,
-          Pokemon,
           PokemonHeader,
           PokemonDetails,
           PokemonMoves,

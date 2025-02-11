@@ -1,6 +1,8 @@
 import { types, wrapClientComponent } from 'react-bricks/rsc'
 import { RegisterComponent } from 'react-bricks/rsc/client'
 
+import imgPreview from './pokemon_stats.png'
+
 import {
   PokemonStatsClient,
   PokemonStatsClientProps,
@@ -9,6 +11,7 @@ import {
 const schema: types.IBlockType<PokemonStatsClientProps> = {
   name: 'pokemon-stats',
   label: 'Pokemon Stats',
+  previewImageUrl: imgPreview.src,
   getDefaultProps: () => ({
     title: 'Stats',
     bgColor: {

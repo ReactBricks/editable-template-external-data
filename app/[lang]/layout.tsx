@@ -63,7 +63,8 @@ const getData = async (
   }
 
   const [header, footer] = await Promise.all([
-    fetchPage({ slug: 'header', language: locale, config }).catch(() => {
+    fetchPage({ slug: 'header', language: locale, config }).catch((err) => {
+      console.log('header', err)
       errorHeader = true
       return null
     }),

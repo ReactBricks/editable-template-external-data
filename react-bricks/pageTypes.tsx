@@ -40,6 +40,14 @@ const pageTypes: types.IPageType[] = [
       'blog-title',
       'newsletter-subscribe',
     ],
+    renderWrapper: ({ page, renderEnvironment, children}) => {
+      if (renderEnvironment === 'Preview') {
+        return (
+          <div>{children}</div>
+        )
+      }
+      return children
+    }
   },
   {
     name: 'layout',

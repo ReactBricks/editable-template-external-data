@@ -1,0 +1,22 @@
+{
+  "tests": [
+    {
+      "testId": "home",
+      "slug": "/",
+      "maxAge": 2592000,
+      "variants": [
+        { "variantId": "a", "slug": "/about-us", "weight": 70 },
+        { "variantId": "b", "slug": "/contacts", "weight": 30 }
+      ]
+    },
+    {
+      "testId": "pricing",
+      "slug": "/pricing",
+      "maxAge": 604800,
+      "variants": [
+        { "variantId": "a", "slug": "/pricing-a", "weight": 50 },
+        { "variantId": "b", "slug": "/pricing-b", "weight": 50 }
+      ]
+    }
+  ]
+}

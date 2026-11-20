@@ -34,7 +34,7 @@ const MyHeroUnit: types.Brick<HeroUnitProps> = ({
           alt="Icon"
           maxWidth={400}
           aspectRatio={1}
-          imageClassName="w-20 mb-5 mx-aut rounded-full"
+          imageClassName="w-20 mb-5 mx-auto rounded-full"
         />
         <Text
           propName="title"

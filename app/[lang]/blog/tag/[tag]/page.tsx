@@ -68,31 +68,30 @@ export async function generateStaticParams({
     language: params.lang,
   })
 
-  return tags
+  return tags.map((tag) => ({ tag }))
 }
 
 export async function generateMetadata({
   params,
 }: {
-  params: { lang: string; tag: string }
+  params: Promise<{ lang: string; tag: string }>
 }): Promise<Metadata> {
+  const { tag } = await params
   return {
-    title: params.tag,
-    description: params.tag,
+    title: tag,
+    description: tag,
   }
 }
 
 export default async function Page({
   params,
 }: {
-  params: { lang: string; tag: string }
+  params: Promise<{ lang: string; tag: string }>
 }) {
-  const { pagesByTag, tags, errorNoKeys } = await getData(
-    params.tag,
-    params.lang
-  )
+  const { lang, tag: encodedTag } = await params
+  const { pagesByTag, tags, errorNoKeys } = await getData(encodedTag, lang)
 
-  const tag = decodeURIComponent(params.tag)
+  const tag = decodeURIComponent(encodedTag)
 
   return (
     <>

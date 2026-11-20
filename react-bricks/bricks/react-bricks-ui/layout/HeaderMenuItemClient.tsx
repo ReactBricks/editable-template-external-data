@@ -26,8 +26,11 @@ const HeaderMenuItemClient: React.FC<HeaderMenuItemProps> = ({
       <div ref={ref} className="hidden lg:block relative">
         <button
           className={classNames(
-            'text-gray-600 dark:text-white hover:bg-sky-500/20 hover:text-sky-600 dark:hover:bg-sky-500/40 inline-flex justify-center items-center text-sm font-bold py-1.5 px-2 rounded-[5px] transition-colors ease-out',
-            { 'bg-sky-500/20 dark:bg-sky-500/40 text-sky-600': open }
+            'text-gray-600 dark:text-white hover:bg-sky-500/20 hover:text-sky-600 dark:hover:bg-sky-500/40 dark:hover:text-white! inline-flex justify-center items-center text-sm font-bold py-1.5 px-2 rounded-[5px] transition-colors ease-out',
+            {
+              'bg-sky-500/20 dark:bg-sky-500/40 text-sky-600 dark:text-white!':
+                open,
+            }
           )}
           onClick={() => setOpen((current: any) => !current)}
         >
@@ -59,7 +62,7 @@ const HeaderMenuItemClient: React.FC<HeaderMenuItemProps> = ({
           )}
         </button>
         {open && (
-          <div className="w-64 bg-white p-3 border rounded-md shadow-lg absolute top-9 z-[1000]">
+          <div className="w-64 bg-white p-3 border border-gray-200 rounded-md shadow-lg absolute top-9 z-[1000]">
             {submenuItems}
           </div>
         )}

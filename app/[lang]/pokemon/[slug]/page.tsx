@@ -82,9 +82,10 @@ export async function generateStaticParams({
 export async function generateMetadata({
   params,
 }: {
-  params: { lang: string; slug?: string }
+  params: Promise<{ lang: string; slug?: string }>
 }): Promise<Metadata> {
-  const pokemon = await getPokemon(params.slug || 'pikachu')
+  const { slug } = await params
+  const pokemon = await getPokemon(slug || 'pikachu')
   return {
     title: pokemon.name,
     description: `Here you can find info about the Pokemon ${pokemon.name}`,
@@ -94,12 +95,10 @@ export async function generateMetadata({
 export default async function Page({
   params,
 }: {
-  params: { lang: string; slug?: string }
+  params: Promise<{ lang: string; slug?: string }>
 }) {
-  const { page, errorNoKeys, errorPage } = await getData(
-    params.slug,
-    params.lang
-  )
+  const { lang, slug } = await params
+  const { page, errorNoKeys, errorPage } = await getData(slug, lang)
 
   // Clean the received content
   // Removes unknown or not allowed bricks
@@ -117,7 +116,7 @@ export default async function Page({
       {pageOk && config && (
         <ClickToEdit
           pageId={pageOk?.id}
-          language={params.lang}
+          language={lang}
           editorPath={config.editorPath || '/admin/editor'}
           clickToEditSide={config.clickToEditSide}
         />

@@ -93,9 +93,10 @@ export async function generateStaticParams({
 export async function generateMetadata({
   params,
 }: {
-  params: { lang: string; slug?: string[] }
+  params: Promise<{ lang: string; slug?: string[] }>
 }): Promise<Metadata> {
-  const { page } = await getData(params.slug?.join('/'), params.lang)
+  const { lang, slug } = await params
+  const { page } = await getData(slug?.join('/'), lang)
   if (!page?.meta) {
     return {}
   }
@@ -106,12 +107,10 @@ export async function generateMetadata({
 export default async function Page({
   params,
 }: {
-  params: { lang: string; slug?: string[] }
+  params: Promise<{ lang: string; slug?: string[] }>
 }) {
-  const { page, errorNoKeys, errorPage } = await getData(
-    params.slug?.join('/'),
-    params.lang
-  )
+  const { lang, slug } = await params
+  const { page, errorNoKeys, errorPage } = await getData(slug?.join('/'), lang)
 
   // Clean the received content
   // Removes unknown or not allowed bricks
@@ -129,7 +128,7 @@ export default async function Page({
       {pageOk && config && (
         <ClickToEdit
           pageId={pageOk?.id}
-          language={params.lang}
+          language={lang}
           editorPath={config.editorPath || '/admin/editor'}
           clickToEditSide={config.clickToEditSide}
         />

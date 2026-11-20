@@ -59,9 +59,10 @@ const getData = async (
 export async function generateMetadata({
   searchParams,
 }: {
-  searchParams: { p?: string }
+  searchParams: Promise<{ p?: string }>
 }): Promise<Metadata> {
-  const { page } = await getData(searchParams.p)
+  const { p } = await searchParams
+  const { page } = await getData(p)
   if (!page?.meta) {
     return {}
   }
@@ -72,9 +73,10 @@ export async function generateMetadata({
 export default async function Page({
   searchParams,
 }: {
-  searchParams: { p?: string }
+  searchParams: Promise<{ p?: string }>
 }) {
-  const { page, errorNoKeys, errorPage } = await getData(searchParams.p)
+  const { p } = await searchParams
+  const { page, errorNoKeys, errorPage } = await getData(p)
 
   // Clean the received content
   // Removes unknown or not allowed bricks

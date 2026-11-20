@@ -80,7 +80,8 @@ export function PokemonStatsClient({
                     dataKey="name"
                     position="insideLeft"
                     offset={8}
-                    className="fill-white capitalize"
+                    fill="currentColor"
+                    className="text-white capitalize"
                     fontSize={16}
                     fontWeight={600}
                   />
@@ -88,7 +89,8 @@ export function PokemonStatsClient({
                     dataKey="value"
                     position="right"
                     offset={8}
-                    className="fill-gray-700 dark:fill-white"
+                    fill="currentColor"
+                    className="text-gray-700 dark:text-white"
                     fontSize={14}
                   />
                 </Bar>

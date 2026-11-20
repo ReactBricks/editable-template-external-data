@@ -93,10 +93,11 @@ export default async function Layout({
   params,
 }: {
   children: React.ReactNode
-  params: { lang: string }
+  params: Promise<{ lang: string }>
 }) {
+  const { lang } = await params
   const { header, footer, errorNoKeys, errorHeader, errorFooter } =
-    await getData(params.lang)
+    await getData(lang)
 
   // Clean the received content
   // Removes unknown or not allowed bricks
@@ -108,12 +109,12 @@ export default async function Layout({
     ? cleanPage(footer, config.pageTypes || [], bricks)
     : null
 
-  const rtlDirection = isRtlLanguage({ language: params.lang })
+  const rtlDirection = isRtlLanguage({ language: lang })
     ? { dir: 'rtl' }
     : {}
 
   return (
-    <html lang={params.lang} {...rtlDirection} suppressHydrationWarning>
+    <html lang={lang} {...rtlDirection} suppressHydrationWarning>
       <body
         className={`${nunito.variable} font-sans dark:bg-gray-900 antialiased`}
       >

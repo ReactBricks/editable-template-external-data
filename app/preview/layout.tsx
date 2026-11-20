@@ -13,6 +13,7 @@ import ErrorNoHeader from '@/components/errorNoHeader'
 import ErrorNoKeys from '@/components/errorNoKeys'
 import PageLayout from '@/components/layout'
 import { ThemeProvider } from '@/components/themeProvider'
+import { i18n } from '@/i18n-config'
 import config from '@/react-bricks/config'
 
 import '@/css/styles.css'
@@ -71,13 +72,11 @@ const getData = async (
 
 export default async function Layout({
   children,
-  params,
 }: {
   children: React.ReactNode
-  params: { lang: string }
 }) {
   const { header, footer, errorNoKeys, errorHeader, errorFooter } =
-    await getData(params.lang)
+    await getData(i18n.defaultLocale)
 
   // Clean the received content
   // Removes unknown or not allowed bricks
@@ -90,7 +89,7 @@ export default async function Layout({
     : null
 
   return (
-    <html lang={params.lang} suppressHydrationWarning>
+    <html lang={i18n.defaultLocale} suppressHydrationWarning>
       <body className={`bg-white dark:bg-[#0d1117]`}>
         <ThemeProvider
           attribute="class"

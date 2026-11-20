@@ -60,8 +60,13 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export default async function Page({ params }: { params: { lang: string } }) {
-  const { tags, posts, errorNoKeys } = await getData(params.lang)
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ lang: string }>
+}) {
+  const { lang } = await params
+  const { tags, posts, errorNoKeys } = await getData(lang)
 
   return (
     <>

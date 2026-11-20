@@ -19,8 +19,8 @@ const HeaderMenuItem: types.Brick<HeaderMenuItemProps> = (props) => {
       <div>
         <Link
           href={linkPath}
-          className="hidden lg:inline-flex justify-center items-center text-sm font-bold py-1.5 px-2 rounded-[5px] transition-colors ease-out text-gray-600 dark:text-white hover:bg-sky-500/20 dark:hover:bg-sky-500/40 hover:text-sky-600"
-          activeClassName="text-sky-600 bg-sky-500/10 dark:bg-sky-500/30"
+          className="hidden lg:inline-flex justify-center items-center text-sm font-bold py-1.5 px-2 rounded-[5px] transition-colors ease-out text-gray-600 dark:text-white hover:bg-sky-500/20 dark:hover:bg-sky-500/40 hover:text-sky-600 dark:hover:text-white!"
+          activeClassName="text-sky-600 bg-sky-500/10 dark:bg-sky-500/30 dark:text-white!"
         >
           <Text
             propName="linkText"

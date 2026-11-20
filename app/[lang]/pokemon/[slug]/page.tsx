@@ -4,9 +4,7 @@ import {
   PageViewer,
   cleanPage,
   fetchPage,
-  fetchPages,
   getBricks,
-  getMetadata,
   types,
 } from 'react-bricks/rsc'
 import { ClickToEdit } from 'react-bricks/rsc/client'
